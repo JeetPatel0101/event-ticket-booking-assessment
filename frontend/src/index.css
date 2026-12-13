@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body { @apply bg-paper font-sans text-ink-900 antialiased; }
+  h1, h2, h3 { @apply font-display tracking-tight; }
+  :focus-visible { @apply outline-none ring-2 ring-cobalt-500 ring-offset-2 ring-offset-paper; }
+}
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold transition duration-200 disabled:cursor-not-allowed disabled:opacity-50; }
+  .btn-primary { @apply btn bg-cobalt-500 text-white shadow-lg shadow-cobalt-500/20 hover:-translate-y-0.5 hover:bg-cobalt-600 hover:shadow-xl hover:shadow-cobalt-500/25 active:translate-y-0 active:bg-cobalt-700; }
+  .btn-ghost { @apply btn bg-white text-ink-800 ring-1 ring-inset ring-ink-300/70 hover:-translate-y-0.5 hover:bg-cobalt-50 hover:ring-cobalt-100; }
+  .btn-danger { @apply btn bg-rose-600 text-white hover:bg-rose-700; }
+  .field { @apply w-full rounded-xl border-0 bg-white px-3.5 py-2.5 text-sm text-ink-900 ring-1 ring-inset ring-ink-300/70 placeholder:text-ink-500/70 focus:ring-2 focus:ring-cobalt-500; }
+  .label { @apply mb-1.5 block text-sm font-medium text-ink-700; }
+}
+
+.app-shell { background: radial-gradient(circle at 85% 0%, rgba(59,75,255,.08), transparent 28rem), #F3F5FA; }
+.hero-grid { background-image: radial-gradient(rgba(255,255,255,.16) 1px, transparent 1px); background-size: 18px 18px; }
+.hero-glow { background: radial-gradient(circle, rgba(255,179,32,.22), transparent 65%); filter: blur(8px); }
+.glass-panel { background: linear-gradient(135deg, rgba(255,255,255,.13), rgba(255,255,255,.06)); backdrop-filter: blur(12px); }
+.event-card { transition: transform .25s ease, box-shadow .25s ease; }
+.event-card:hover { transform: translateY(-5px); box-shadow: 0 18px 45px -18px rgba(23,26,58,.38); }
+.reveal { animation: reveal .45s ease-out both; }
+.reveal-delay { animation: reveal .45s .12s ease-out both; }
+.float-slow { animation: float 5s ease-in-out infinite; }
+
+/* Ticket-stub notches: two paper-coloured circles cut into the divider between body and stub. */
+.stub-divider { position: relative; border-top: 2px dashed #D6D9EC; }
+.stub-divider::before, .stub-divider::after {
+  content: ''; position: absolute; top: -11px; width: 20px; height: 20px; border-radius: 9999px; background: #F3F5FA;
+}
+.stub-divider::before { left: -10px; }
+.stub-divider::after { right: -10px; }
+
+@keyframes pop { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
+@keyframes reveal { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@keyframes float { 0%,100% { transform: translateY(0) rotate(-1deg); } 50% { transform: translateY(-8px) rotate(1deg); } }
+.pop { animation: pop .18s ease-out; }
+@media (prefers-reduced-motion: reduce) { .pop, .reveal, .reveal-delay, .float-slow { animation: none; } * { scroll-behavior: auto !important; } }
